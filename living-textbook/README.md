@@ -2,6 +2,10 @@
 
 **Point your phone at a page of any printed book, and the page comes alive on the paper.**
 
+### Video: https://youtu.be/JAPdky2LzR0
+### Pitch Deck: https://canva.link/5u2cv0ybkhpc1dv
+### Live: https://living-book-945707801757.asia-south1.run.app/
+
 The drawing on the page starts to move (augmented reality in the browser, no app to install), a voice tutor explains it and stops when you ask a question, sliders turn the idea into a small simulation, and a quiz checks what you remember. Story pages become short films that you can steer.
 
 **Team:** Vansh Singla and Amulya Singla

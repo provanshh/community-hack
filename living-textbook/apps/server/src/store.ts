@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { Storage } from '@google-cloud/storage';
 import { Firestore, FieldPath } from '@google-cloud/firestore';
-import { config } from './config.js';
+import { config, defaultBucket } from './config.js';
 import { FileMemo, type MemoFile } from './filememo.js';
 import { gcloudAuthClient } from './gemini.js';
 import type { ExperienceRecord } from '@living-book/scene';
@@ -648,6 +648,6 @@ export class CloudStore implements Store {
 }
 
 export const store: Store = process.env.STORE === 'cloud'
-  ? new CloudStore(process.env.GCS_BUCKET || 'cheerio-app-living-book', process.env.FIRESTORE_DB || 'living-book')
+  ? new CloudStore(defaultBucket(), process.env.FIRESTORE_DB || 'living-book')
   : new LocalStore();
 console.log(`[store] ${process.env.STORE === 'cloud' ? 'cloud (GCS + Firestore)' : 'local disk'}`);

@@ -21,7 +21,9 @@ await build({
   banner: { js: '/* Living Textbook embed SDK v1 · docs: /developers */' },
 });
 
-const out = execFileSync('npm', ['pack', '--pack-destination', dist, '--silent'], { cwd: root, encoding: 'utf8' }).trim().split('\n').pop();
+// On Windows npm is npm.cmd, which only starts through a shell.
+const win = process.platform === 'win32';
+const out = execFileSync(win ? 'npm.cmd' : 'npm', ['pack', '--pack-destination', win ? `"${dist}"` : dist, '--silent'], { cwd: root, encoding: 'utf8', shell: win }).trim().split(/\r?\n/).pop();
 fs.copyFileSync(path.join(dist, out), path.join(dist, 'living-textbook-sdk.tgz'));
 const kb = (f) => `${(fs.statSync(path.join(dist, f)).size / 1024).toFixed(1)} KB`;
 console.log(`sdk: dist/index.js, dist/v1.js (${kb('v1.js')}), dist/living-textbook-sdk.tgz (${kb('living-textbook-sdk.tgz')})`);

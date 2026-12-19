@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Living Textbook — pitch video</title>
+<style>
+@font-face { font-family: 'Kalam'; src: url('../../apps/server/assets/fonts/Kalam-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Hand'; src: url('../../apps/server/assets/fonts/PatrickHand-Regular.ttf'); }
+:root { --bg:#FBF8F1; --ink:#1C1B19; --mute:#5B5850; --yellow:#FFE98A; --y2:#FFF6CC; --red:#E5484D; --blue:#2F6FEB; --green:#1E9E6A; --purple:#7C5CFF; --teal:#0EA5A0; --orange:#F59E0B; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; }
+body { background-image: radial-gradient(#d9d3c4 1.4px, transparent 1.4px); background-size: 34px 34px; }
+.scene { position: absolute; inset: 0; display: none; transform: translateY(18px) scale(0.88); transform-origin: 50% 0; }
+.abs { position: absolute; }
+.h { font-family: 'Kalam', cursive; font-weight: 700; line-height: 1.05; letter-spacing: -0.5px; }
+.hand { font-family: 'Hand', cursive; }
+.mark { background: linear-gradient(transparent 55%, var(--yellow) 55%, var(--yellow) 92%, transparent 92%); padding: 0 6px; }
+.chip { display: inline-flex; align-items: center; gap: 10px; font-family: 'Kalam'; font-size: 34px; padding: 6px 22px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink); transform-origin: left center; }
+.card { background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 9px 9px 0 var(--ink); }
+.phone { position: absolute; width: 420px; height: 820px; border: 16px solid var(--ink); border-radius: 56px; background: #000; overflow: hidden; box-shadow: 18px 18px 0 rgba(28,27,25,.18); }
+.phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.phone::after { content: ''; position: absolute; top: 10px; left: 50%; width: 120px; height: 26px; margin-left: -60px; background: var(--ink); border-radius: 14px; }
+.node { position: absolute; background: #fff; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px; }
+.node .i { font-size: 54px; line-height: 1; margin-bottom: 8px; }
+.node .t { font-family: 'Kalam'; font-size: 30px; line-height: 1.1; }
+.node .s { font-size: 23px; color: var(--mute); margin-top: 6px; }
+svg.arrows { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+svg.arrows path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.big { font-size: 120px; }
+.stat { font-family: 'Kalam'; font-size: 96px; line-height: 1; }
+.lbl { font-size: 28px; color: var(--mute); line-height: 1.3; }
+.sub { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); max-width: 1640px; text-align: center; font-size: 38px; font-weight: 600; line-height: 1.25; color: #fff; background: rgba(28,27,25,.88); padding: 14px 34px; border-radius: 16px; z-index: 50; }
+#brand { position: absolute; left: 44px; top: 34px; z-index: 40; font-family: 'Kalam'; font-size: 34px; display: flex; align-items: center; gap: 12px; }
+#brand b { display: inline-block; width: 30px; height: 36px; border: 4px solid var(--ink); border-radius: 4px 12px 12px 4px; background: var(--yellow); }
+#bar { position: absolute; left: 0; top: 0; height: 8px; background: var(--red); z-index: 60; }
+#wipe { position: absolute; top: -200px; left: 0; width: 2600px; height: 1480px; z-index: 70; transform: translateX(-3000px) skewX(-14deg); pointer-events: none; display: flex; }
+#wipe i { flex: 1; } #wipe i:nth-child(1) { background: var(--yellow); } #wipe i:nth-child(2) { background: var(--ink); flex: .25; } #wipe i:nth-child(3) { background: var(--y2); }
+.tag { position: absolute; font-family: 'Kalam'; font-size: 30px; padding: 6px 18px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; box-shadow: 4px 4px 0 var(--ink); white-space: nowrap; }
+.bubble { position: absolute; background: #fff; border: 3px solid var(--ink); border-radius: 24px; padding: 22px 28px; font-size: 32px; line-height: 1.3; box-shadow: 7px 7px 0 var(--ink); }
+.bubble small { display: block; font-family: 'Kalam'; font-size: 26px; color: var(--blue); margin-bottom: 4px; }
+.frame { position: absolute; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 9px 9px 0 var(--ink); }
+.frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame .cap { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.94); border-top: 3px solid var(--ink); font-family: 'Kalam'; font-size: 30px; text-align: center; padding: 6px; }
+.browser { position: absolute; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 12px 12px 0 var(--ink); }
+.browser .top { height: 52px; border-bottom: 3px solid var(--ink); display: flex; align-items: center; gap: 10px; padding: 0 18px; background: var(--y2); }
+.browser .top i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink); }
+.browser .top span { margin-left: 18px; flex: 1; height: 32px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-size: 20px; line-height: 28px; padding-left: 14px; color: var(--mute); }
+.browser .view { position: relative; height: calc(100% - 52px); overflow: hidden; }
+.browser .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.tier { position: absolute; width: 400px; height: 470px; padding: 30px 28px; }
+.tier .i { font-size: 66px; }
+.tier .t { font-family: 'Kalam'; font-size: 44px; margin: 8px 0 4px; }
+.tier .p { font-family: 'Kalam'; font-size: 30px; color: var(--blue); margin-bottom: 14px; }
+.tier li { font-size: 25px; line-height: 1.35; margin-left: 28px; margin-bottom: 6px; }
+.mk { position: absolute; width: 540px; padding: 30px 34px; }
+.mk .t { font-family: 'Kalam'; font-size: 36px; }
+.mk .row { display: flex; align-items: flex-end; gap: 26px; height: 300px; margin: 18px 0 10px; }
+.mk .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.mk .col .v { font-family: 'Kalam'; font-size: 40px; margin-bottom: 8px; }
+.mk .col .b { width: 100%; border: 3px solid var(--ink); border-radius: 12px 12px 0 0; transform-origin: bottom; }
+.mk .col .y { font-size: 24px; color: var(--mute); margin-top: 8px; }
+.mk .g { font-family: 'Kalam'; font-size: 30px; color: var(--green); text-align: center; }
+.src { position: absolute; left: 0; right: 0; bottom: 150px; text-align: center; font-size: 19px; color: var(--mute); }
+.ph { position: absolute; width: 360px; padding: 26px; }
+.ph .n { font-family: 'Kalam'; font-size: 28px; color: var(--red); }
+.ph .t { font-family: 'Kalam'; font-size: 38px; margin: 4px 0 10px; line-height: 1.05; }
+.ph li { font-size: 24px; line-height: 1.35; margin-left: 24px; }
+.team { position: absolute; width: 700px; height: 250px; padding: 30px 36px; display: flex; gap: 28px; align-items: center; }
+.team .av { width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--ink); display: flex; align-items: center; justify-content: center; font-family: 'Kalam'; font-size: 64px; flex: none; }
+.team .nm { font-family: 'Kalam'; font-size: 48px; line-height: 1.05; }
+.team .li { font-size: 24px; color: var(--blue); margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+.team .li b { background: #0A66C2; color: #fff; font-weight: 800; border-radius: 6px; padding: 0 8px; font-size: 22px; }
+.x { color: var(--red); font-family: 'Kalam'; }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="brand"><b></b>Living Textbook</div>
+
+<!-- S1 HOOK -->
+<section class="scene" data-start="0" data-dur="7">
+  <img class="abs card" src="../assets/img/ohm-page-1000.webp" style="left:1220px;top:150px;width:560px;height:760px;object-fit:cover;transform:rotate(4deg);opacity:.95" data-a="right 0.2 0.6">
+  <div class="abs h" style="left:150px;top:250px;font-size:104px" data-a="up 0.1 0.5">Every student</div>
+  <div class="abs h" style="left:150px;top:370px;font-size:104px" data-a="up 0.45 0.5">has a <span class="mark">textbook.</span></div>
+  <div class="abs h" style="left:150px;top:560px;font-size:70px;color:var(--mute)" data-a="up 3.4 0.4">But a printed page can't…</div>
+  <div class="abs h" style="left:150px;top:660px;font-size:86px" data-a="pop 4.0 0.35"><span class="x">✗</span> move</div>
+  <div class="abs h" style="left:470px;top:660px;font-size:86px" data-a="pop 4.5 0.35"><span class="x">✗</span> talk</div>
+  <div class="abs h" style="left:760px;top:660px;font-size:86px" data-a="pop 5.0 0.35"><span class="x">✗</span> answer</div>
+  <div class="tag" style="left:1300px;top:90px;background:var(--yellow)" data-a="pop 1.0 0.4">Science · Class 10 · Ohm's law</div>
+</section>
+
+<!-- S2 SCAN REVEAL -->
+<section class="scene" data-start="7" data-dur="8">
+  <div class="abs h" style="left:150px;top:260px;font-size:92px" data-a="left 0.1 0.5">What if you point</div>
+  <div class="abs h" style="left:150px;top:370px;font-size:92px" data-a="left 0.4 0.5">your phone at it…</div>
+  <div class="abs h" style="left:150px;top:540px;font-size:140px;color:var(--red)" data-a="pop 3.8 0.5">…and it comes</div>
+  <div class="abs h" style="left:150px;top:690px;font-size:170px" data-a="pop 4.4 0.5"><span class="mark">ALIVE!</span></div>
+  <div class="phone" style="left:1250px;top:120px" data-a="up 0.3 0.6"><img data-seq="hero" data-n="181" data-s="0.6"></div>
+  <div class="tag" style="left:1110px;top:300px;background:var(--yellow);font-size:36px" data-a="pop 2.2 0.4">⚡ about 7 seconds</div>
+  <div class="tag" style="left:1600px;top:760px" data-a="pop 3.0 0.4">no app to install</div>
+</section>
+
+<!-- S3 PROBLEM CARDS -->
+<section class="scene" data-start="15" data-dur="12">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#FFD9DA" data-a="pop 0 0.4">The problem</div>
+  <div class="abs h" style="left:150px;top:210px;font-size:78px" data-a="up 0.2 0.5">Learning from a flat page is hard</div>
+  <div class="node card" style="left:150px;top:380px;width:380px;height:440px" data-a="pop 3.4 0.45"><div class="i">🧊</div><div class="t">Frozen diagrams</div><div class="s">A pendulum on paper never swings. Students can't see how things work.</div></div>
+  <div class="node card" style="left:570px;top:380px;width:380px;height:440px" data-a="pop 4.6 0.45"><div class="i">🧑‍🏫</div><div class="t">No tutor at home</div><div class="s">Millions study alone, with no one to ask and no lab to try it.</div></div>
+  <div class="node card" style="left:990px;top:380px;width:380px;height:440px" data-a="pop 8.0 0.45"><div class="i">🤖</div><div class="t">AI can be wrong</div><div class="s">Chatbots answer away from the book, and a wrong number is never caught.</div></div>
+  <div class="node card" style="left:1410px;top:380px;width:380px;height:440px" data-a="pop 9.4 0.45"><div class="i">🌐</div><div class="t">One size fits all</div><div class="s">English-first tools leave out other languages and learners with disabilities.</div></div>
+</section>
+
+<!-- S4 PROBLEM FLOW -->
+<section class="scene" data-start="27" data-dur="9">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#FFD9DA" data-a="pop 0 0.4">What happens today</div>
+  <svg class="arrows">
+    <path d="M470 520 L560 520 M540 505 L560 520 L540 535" data-a="draw 0.9 0.4"/>
+    <path d="M870 520 L960 520 M940 505 L960 520 L940 535" data-a="draw 1.7 0.4"/>
+    <path d="M1270 520 L1360 520 M1340 505 L1360 520 L1340 535" data-a="draw 2.5 0.4"/>
+    <path d="M1520 640 L1520 720 M1505 700 L1520 720 L1535 700" data-a="draw 3.4 0.4"/>
+  </svg>
+  <div class="node" style="left:160px;top:420px;width:310px;height:200px" data-a="pop 0.4 0.4"><div class="i">👩‍🎓</div><div class="t">Student + textbook</div></div>
+  <div class="node" style="left:560px;top:420px;width:310px;height:200px" data-a="pop 1.2 0.4"><div class="i">📄</div><div class="t">Flat diagram</div></div>
+  <div class="node" style="left:960px;top:420px;width:310px;height:200px" data-a="pop 2.0 0.4"><div class="i">😕</div><div class="t">Doesn't understand</div></div>
+  <div class="node" style="left:1360px;top:420px;width:320px;height:220px" data-a="pop 2.8 0.4"><div class="i">🔁</div><div class="t">Memorises instead</div><div class="s">no one to ask</div></div>
+  <div class="node" style="left:1300px;top:720px;width:440px;height:150px;background:#FFD9DA" data-a="pop 3.7 0.45"><div class="t" style="font-size:38px">❌ Weak understanding</div><div class="s">lost confidence, lower marks</div></div>
+</section>
+
+<!-- S5 SOLUTION -->
+<section class="scene" data-start="36" data-dur="11">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#D6F5E6" data-a="pop 0 0.4">Our solution</div>
+  <div class="abs h" style="left:150px;top:215px;font-size:96px" data-a="up 0.2 0.5">Meet <span class="mark">Living Textbook</span></div>
+  <div class="abs" style="left:155px;top:335px;font-size:36px;color:var(--mute)" data-a="up 0.8 0.4">Any page · any book · alive in seconds · powered by Google Gemini AI</div>
+  <svg class="arrows">
+    <path d="M430 650 L520 650 M500 635 L520 650 L500 665" data-a="draw 5.4 0.3"/>
+    <path d="M790 650 L880 650 M860 635 L880 650 L860 665" data-a="draw 5.9 0.3"/>
+    <path d="M1230 650 C1290 650 1300 450 1370 450" data-a="draw 6.6 0.35"/>
+    <path d="M1230 650 C1290 650 1300 560 1370 560" data-a="draw 6.75 0.35"/>
+    <path d="M1230 650 L1370 670" data-a="draw 6.9 0.35"/>
+    <path d="M1230 650 C1290 650 1300 780 1370 780" data-a="draw 7.05 0.35"/>
+    <path d="M1230 650 C1290 650 1300 890 1370 890" data-a="draw 7.2 0.35"/>
+  </svg>
+  <div class="node" style="left:160px;top:550px;width:270px;height:200px" data-a="pop 5.0 0.4"><div class="i">📖</div><div class="t">Any printed page</div></div>
+  <div class="node" style="left:520px;top:550px;width:270px;height:200px" data-a="pop 5.5 0.4"><div class="i">📱</div><div class="t">Phone camera</div><div class="s">in the browser</div></div>
+  <div class="node" style="left:880px;top:520px;width:350px;height:260px;background:var(--yellow)" data-a="pop 6.0 0.45"><div class="i">✨</div><div class="t">Gemini AI</div><div class="s" style="color:var(--ink)">reads the page, builds the lesson, checks every number</div></div>
+  <div class="tag" style="left:1370px;top:420px" data-a="left 7.3 0.3">🎞️ Moving diagram on the paper</div>
+  <div class="tag" style="left:1370px;top:530px" data-a="left 7.5 0.3">🗣️ Voice tutor you can interrupt</div>
+  <div class="tag" style="left:1370px;top:640px" data-a="left 7.7 0.3">🎚️ "What if?" sliders</div>
+  <div class="tag" style="left:1370px;top:750px" data-a="left 7.9 0.3">📝 Quiz from the page</div>
+  <div class="tag" style="left:1370px;top:860px;background:#D6F5E6" data-a="left 8.1 0.3">✅ Checked against the book</div>
+</section>
+
+<!-- S6 DEMO SCAN -->
+<section class="scene" data-start="47" data-dur="10">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#DCE7FF" data-a="pop 0 0.4">🎬 See it work</div>
+  <div class="abs h" style="left:150px;top:220px;font-size:80px" data-a="up 0.2 0.5">Scan a page</div>
+  <div class="abs card" style="left:150px;top:390px;width:640px;padding:26px 30px" data-a="left 0.6 0.4"><div class="h" style="font-size:44px">① Point the phone</div><div class="lbl">at any page of any book</div></div>
+  <div class="abs card" style="left:150px;top:560px;width:640px;padding:26px 30px" data-a="left 2.6 0.4"><div class="h" style="font-size:44px">② AI finds the picture</div><div class="lbl">it reads every word, number and drawing</div></div>
+  <div class="abs card" style="left:150px;top:730px;width:640px;padding:26px 30px;background:var(--yellow)" data-a="left 5.0 0.4"><div class="h" style="font-size:44px">③ The page comes alive</div><div class="lbl" style="color:var(--ink)">electrons flow, labels appear, on the paper</div></div>
+  <img class="abs card" src="../assets/img/ohm-page-1000.webp" style="left:870px;top:200px;width:520px;height:700px;object-fit:cover;transform:rotate(-3deg)" data-a="fade 0.3 0.5">
+  <div class="phone" style="left:1350px;top:120px" data-a="up 0.5 0.5"><img data-seq="hero" data-n="181" data-s="0.8" data-loop="1"></div>
+</section>
+
+<!-- S7 TUTOR -->
+<section class="scene" data-start="57" data-dur="9">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#DCE7FF" data-a="pop 0 0.4">🗣️ Live voice tutor</div>
+  <div class="abs h" style="left:150px;top:220px;font-size:80px" data-a="up 0.2 0.5">It explains, step by step</div>
+  <div class="phone" style="left:1360px;top:120px" data-a="up 0.3 0.5"><img data-seq="steps" data-n="391" data-s="0.3" data-rate="1.4"></div>
+  <div class="bubble" style="left:150px;top:420px;width:560px" data-a="pop 1.2 0.4"><small>🔊 Tutor</small>"Start with one 1.5 V cell connected to the wire XY."</div>
+  <div class="bubble" style="left:760px;top:520px;width:540px;background:var(--y2)" data-a="pop 4.6 0.4"><small style="color:var(--red)">🎤 Student, out loud</small>"Wait — what happens with more cells?"</div>
+  <div class="bubble" style="left:150px;top:690px;width:560px" data-a="pop 6.4 0.4"><small>🔊 Tutor</small>"Good question! The voltage goes up, so the current goes up too."</div>
+  <div class="tag" style="left:790px;top:410px;background:var(--yellow)" data-a="pop 3.0 0.4">✋ interrupt any time</div>
+</section>
+
+<!-- S8 WHAT IF -->
+<section class="scene" data-start="66" data-dur="7">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#DCE7FF" data-a="pop 0 0.4">🎚️ What if?</div>
+  <div class="abs h" style="left:150px;top:220px;font-size:80px" data-a="up 0.2 0.5">Change a number…</div>
+  <div class="abs h" style="left:150px;top:320px;font-size:80px;color:var(--red)" data-a="up 3.6 0.5">…the page changes!</div>
+  <div class="abs card" style="left:150px;top:500px;width:760px;padding:34px 40px" data-a="left 0.6 0.4">
+    <div class="h" style="font-size:42px">Cells: <span data-count="1 4 1.2 2.2 0">1</span></div>
+    <div style="position:relative;height:16px;border:3px solid var(--ink);border-radius:10px;margin:24px 0 34px;background:#fff">
+      <div style="position:absolute;left:0;top:0;bottom:0;background:var(--yellow);border-radius:8px" data-w="10 100 1.2 2.2"></div>
+    </div>
+    <div class="h" style="font-size:42px">Voltage: <span data-count="1.5 6 1.2 2.2 1">1.5</span> V</div>
+    <div class="h" style="font-size:42px;margin-top:12px">Current: <span data-count="0.3 1.2 1.2 2.2 1">0.3</span> A</div>
+  </div>
+  <div class="phone" style="left:1250px;top:120px" data-a="up 0.3 0.5"><img data-seq="ask" data-n="211" data-s="0.3"></div>
+</section>
+
+<!-- S9 3D -->
+<section class="scene" data-start="73" data-dur="10">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#EBE4FF" data-a="pop 0 0.4">🧊 3D on your desk</div>
+  <div class="abs h" style="left:150px;top:220px;font-size:80px" data-a="up 0.2 0.5">Diagrams stand up in 3D</div>
+  <div class="frame" style="left:540px;top:360px;width:840px;height:590px;background:#fbfbf7" data-a="pop 0.5 0.5"><img data-seq="turn" data-n="300" data-s="0.5" data-rate="1" style="object-fit:cover"><div class="cap">An electric circuit, built in 3D from the page</div></div>
+  <div class="frame" style="left:120px;top:380px;width:360px;height:260px" data-a="left 2.0 0.4"><img src="../assets/img/model-solar-system.webp"><div class="cap">Solar system</div></div>
+  <div class="frame" style="left:120px;top:680px;width:360px;height:260px" data-a="left 2.6 0.4"><img src="../assets/img/model-heart.webp"><div class="cap">Human heart</div></div>
+  <div class="frame" style="left:1440px;top:380px;width:360px;height:260px" data-a="right 3.2 0.4"><img src="../assets/img/model-dna.webp"><div class="cap">DNA</div></div>
+  <div class="frame" style="left:1440px;top:680px;width:360px;height:260px" data-a="right 3.8 0.4"><img src="../assets/img/model-volcano.webp"><div class="cap">Volcano</div></div>
+  <div class="tag" style="left:1380px;top:240px;background:var(--yellow);font-size:36px" data-a="pop 4.6 0.4">54 diagrams in 3D</div>
+</section>
+
+<!-- S10 EVERY SUBJECT -->
+<section class="scene" data-start="83" data-dur="8">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#DCE7FF" data-a="pop 0 0.4">📚 Every subject</div>
+  <div class="abs h" style="left:150px;top:220px;font-size:80px" data-a="up 0.2 0.5">Nothing is prepared in advance</div>
+  <div class="frame" style="left:130px;top:360px;width:390px;height:540px" data-a="up 0.6 0.4"><img data-seq="physics" data-n="261" data-s="0.6"><div class="cap">Physics</div></div>
+  <div class="frame" style="left:560px;top:360px;width:390px;height:540px" data-a="up 1.0 0.4"><img data-seq="parabola" data-n="246" data-s="1.0"><div class="cap">Maths</div></div>
+  <div class="frame" style="left:990px;top:360px;width:390px;height:540px" data-a="up 1.4 0.4"><img data-seq="eclipse2" data-n="336" data-s="1.4"><div class="cap">Science</div></div>
+  <div class="frame" style="left:1420px;top:360px;width:390px;height:540px" data-a="up 1.8 0.4"><img data-seq="timezones" data-n="216" data-s="1.8"><div class="cap">Geography</div></div>
+</section>
+
+<!-- S11 STORIES -->
+<section class="scene" data-start="91" data-dur="8">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#FFE4F1" data-a="pop 0 0.4">🎬 Stories become films</div>
+  <div class="abs h" style="left:150px;top:220px;font-size:80px" data-a="up 0.2 0.5">A story page → a short film</div>
+  <div class="frame" style="left:150px;top:380px;width:420px;height:560px;transform:rotate(-3deg)" data-a="left 0.5 0.4"><img src="../assets/img/1c80f669-page.webp" style="object-position:center"></div>
+  <svg class="arrows"><path d="M610 650 L720 650 M700 635 L720 650 L700 665" data-a="draw 1.1 0.3"/></svg>
+  <div class="frame" style="left:760px;top:380px;width:1000px;height:563px" data-a="pop 1.3 0.45"><img data-seq="story1" data-n="180" data-s="1.3"></div>
+  <div class="tag" style="left:800px;top:880px;background:var(--yellow)" data-a="pop 3.8 0.4">🎨 in the book's own art style</div>
+  <div class="tag" style="left:1270px;top:880px" data-a="pop 4.6 0.4">🔀 choose what happens</div>
+  <div class="tag" style="left:1330px;top:300px" data-a="pop 5.4 0.4">💬 talk to the characters</div>
+</section>
+
+<!-- S12 WEBSITE -->
+<section class="scene" data-start="99" data-dur="8">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#DCE7FF" data-a="pop 0 0.4">🌐 The website</div>
+  <div class="browser" style="left:150px;top:220px;width:1180px;height:740px" data-a="up 0.2 0.5">
+    <div class="top"><i></i><i></i><i></i><span>localhost:8080 — Living Textbook</span></div>
+    <div class="view">
+      <img src="../assets/site/home.png" data-a="fade 0 0.01" data-x="fade 2.4 0.4">
+      <img src="../assets/site/books.png" data-a="fade 2.4 0.4" data-x="fade 4.8 0.4">
+      <img src="../assets/site/diagrams.png" data-a="fade 4.8 0.4">
+    </div>
+  </div>
+  <div class="abs card" style="left:1400px;top:240px;width:380px;padding:26px 30px" data-a="right 0.8 0.4"><div class="stat">121</div><div class="lbl">school books in the library</div></div>
+  <div class="abs card" style="left:1400px;top:480px;width:380px;padding:26px 30px" data-a="right 1.4 0.4"><div class="stat"><span data-count="0 16076 1.4 1.4 0">0</span></div><div class="lbl">diagrams, searchable</div></div>
+  <div class="abs card" style="left:1400px;top:720px;width:380px;padding:26px 30px;background:var(--yellow)" data-a="right 2.0 0.4"><div class="h" style="font-size:44px">English & Hindi</div><div class="lbl" style="color:var(--ink)">search, in the browser</div></div>
+</section>
+
+<!-- S13 TRUST -->
+<section class="scene" data-start="107" data-dur="12">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#D6F5E6" data-a="pop 0 0.4">✅ Can you trust it?</div>
+  <div class="abs h" style="left:150px;top:220px;font-size:78px" data-a="up 0.2 0.5">Every number is checked against the book</div>
+  <svg class="arrows">
+    <path d="M560 470 C640 470 640 560 720 560" data-a="draw 1.6 0.35"/>
+    <path d="M560 650 C640 650 640 560 720 560" data-a="draw 1.6 0.35"/>
+    <path d="M1000 560 L1090 560 M1070 545 L1090 560 L1070 575" data-a="draw 2.4 0.3"/>
+  </svg>
+  <div class="node" style="left:150px;top:400px;width:410px;height:140px" data-a="pop 0.6 0.4"><div class="t">📄 Printed on the page</div><div class="s">current = 0.25 A</div></div>
+  <div class="node" style="left:150px;top:580px;width:410px;height:140px" data-a="pop 1.0 0.4"><div class="t">✨ In the lesson</div><div class="s">current = 0.25 A</div></div>
+  <div class="node" style="left:720px;top:470px;width:280px;height:180px;background:var(--yellow)" data-a="pop 2.0 0.4"><div class="i">⚖️</div><div class="t">Compare</div></div>
+  <div class="node" style="left:1090px;top:470px;width:300px;height:180px;background:#D6F5E6" data-a="pop 2.8 0.45"><div class="i">✅</div><div class="t">Checked</div><div class="s">reader can see it</div></div>
+  <div class="abs card" style="left:150px;top:770px;width:500px;padding:22px 30px" data-a="up 5.0 0.4"><div class="stat" style="color:var(--green)"><span data-count="0 27 5.0 1.0 0">0</span>/27</div><div class="lbl">key numbers read right</div></div>
+  <div class="abs card" style="left:700px;top:770px;width:500px;padding:22px 30px" data-a="up 6.0 0.4"><div class="stat" style="color:var(--green)"><span data-count="0 234 6.0 1.2 0">0</span>/234</div><div class="lbl">planted mistakes caught</div></div>
+  <div class="abs card" style="left:1250px;top:770px;width:520px;padding:22px 30px" data-a="up 7.0 0.4"><div class="stat" style="color:var(--green)">0</div><div class="lbl">wrong page matches in 283 photos</div></div>
+  <div class="tag" style="left:1440px;top:520px" data-a="pop 3.4 0.4">no ✓ = not shown</div>
+</section>
+
+<!-- S14 COMMUNITY -->
+<section class="scene" data-start="119" data-dur="13">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#D6F5E6" data-a="pop 0 0.4">💛 Impact on the community</div>
+  <svg class="arrows">
+    <path d="M960 560 L520 360" data-a="draw 2.0 0.3"/><path d="M960 560 L1400 360" data-a="draw 2.2 0.3"/>
+    <path d="M960 560 L440 600" data-a="draw 2.4 0.3"/><path d="M960 560 L1480 600" data-a="draw 2.6 0.3"/>
+    <path d="M960 560 L560 830" data-a="draw 2.8 0.3"/><path d="M960 560 L1360 830" data-a="draw 3.0 0.3"/>
+  </svg>
+  <div class="node" style="left:780px;top:450px;width:360px;height:220px;background:var(--yellow)" data-a="pop 0.6 0.5"><div class="i">📖✨</div><div class="t" style="font-size:40px">Living Textbook</div></div>
+  <div class="node" style="left:300px;top:260px;width:420px;height:150px" data-a="pop 5.0 0.4"><div class="t">👩‍🎓 Students</div><div class="s">a tutor for everyone, free</div></div>
+  <div class="node" style="left:1200px;top:260px;width:420px;height:150px" data-a="pop 5.6 0.4"><div class="t">🧑‍🏫 Teachers</div><div class="s">a lab on the projector</div></div>
+  <div class="node" style="left:180px;top:530px;width:400px;height:150px" data-a="pop 6.2 0.4"><div class="t">👪 Parents</div><div class="s">help with homework</div></div>
+  <div class="node" style="left:1340px;top:530px;width:400px;height:150px" data-a="pop 6.8 0.4"><div class="t">🗣️ Every language</div><div class="s">Hindi today, Arabic next</div></div>
+  <div class="node" style="left:300px;top:780px;width:440px;height:150px" data-a="pop 9.6 0.4"><div class="t">♿ Every learner</div><div class="s">colour blind, dyslexia, low vision, hearing</div></div>
+  <div class="node" style="left:1180px;top:780px;width:440px;height:150px" data-a="pop 10.4 0.4"><div class="t">📱 Any phone</div><div class="s">just a browser, no app</div></div>
+</section>
+
+<!-- S15 BUSINESS -->
+<section class="scene" data-start="132" data-dur="12">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#FFF0C2" data-a="pop 0 0.4">💼 Business model</div>
+  <div class="abs h" style="left:150px;top:220px;font-size:78px" data-a="up 0.2 0.5">Free to learn. Paid to scale.</div>
+  <div class="tier card" style="left:130px;top:380px" data-a="up 5.0 0.4"><div class="i">🎓</div><div class="t">Students</div><div class="p">Freemium</div><ul><li>free lessons every day</li><li>premium: unlimited, tutor time, offline</li></ul></div>
+  <div class="tier card" style="left:560px;top:380px;background:var(--y2)" data-a="up 5.8 0.4"><div class="i">🏫</div><div class="t">Schools</div><div class="p">Licence per student / year</div><ul><li>teacher dashboard</li><li>class videos from any chapter</li><li>progress data</li></ul></div>
+  <div class="tier card" style="left:990px;top:380px" data-a="up 6.6 0.4"><div class="i">📚</div><div class="t">Publishers</div><div class="p">Partnership + revenue share</div><ul><li>make their books "alive"</li><li>new digital value for print</li></ul></div>
+  <div class="tier card" style="left:1420px;top:380px" data-a="up 7.4 0.4"><div class="i">🧩</div><div class="t">Developers</div><div class="p">API · pay per lesson</div><ul><li>REST API + SDK</li><li>one script tag to embed</li></ul></div>
+</section>
+
+<!-- S16 MARKET -->
+<section class="scene" data-start="144" data-dur="11">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#FFF0C2" data-a="pop 0 0.4">📈 Market size</div>
+  <div class="abs h" style="left:150px;top:220px;font-size:78px" data-a="up 0.2 0.5">A big market, growing fast</div>
+  <div class="mk card" style="left:130px;top:350px" data-a="up 0.6 0.4"><div class="t">🌍 Global edtech</div>
+    <div class="row"><div class="col"><div class="v">$<span data-count="0 197 1.0 1.2 0">0</span>B</div><div class="b" style="height:56%;background:var(--y2)" data-sy="1.0 1.0"></div><div class="y">2025</div></div>
+    <div class="col"><div class="v">$<span data-count="0 353 1.6 1.2 0">0</span>B</div><div class="b" style="height:100%;background:var(--yellow)" data-sy="1.6 1.0"></div><div class="y">2030</div></div></div><div class="g">▲ 12% a year</div></div>
+  <div class="mk card" style="left:690px;top:350px" data-a="up 1.4 0.4"><div class="t">🥽 AR in education</div>
+    <div class="row"><div class="col"><div class="v">$<span data-count="0 4.9 2.0 1.0 1">0</span>B</div><div class="b" style="height:20%;background:#EBE4FF" data-sy="2.0 1.0"></div><div class="y">2024</div></div>
+    <div class="col"><div class="v">$<span data-count="0 24.6 2.6 1.2 1">0</span>B</div><div class="b" style="height:100%;background:var(--purple)" data-sy="2.6 1.0"></div><div class="y">2030</div></div></div><div class="g">▲ 31% a year</div></div>
+  <div class="mk card" style="left:1250px;top:350px" data-a="up 2.2 0.4"><div class="t">🏙️ UAE edtech</div>
+    <div class="row"><div class="col"><div class="v">$<span data-count="0 1.35 3.0 1.0 2">0</span>B</div><div class="b" style="height:38%;background:#D6F5E6" data-sy="3.0 1.0"></div><div class="y">2025</div></div>
+    <div class="col"><div class="v">$<span data-count="0 3.5 3.6 1.2 1">0</span>B</div><div class="b" style="height:100%;background:var(--green)" data-sy="3.6 1.0"></div><div class="y">2034</div></div></div><div class="g">▲ 11% a year</div></div>
+  <div class="src" style="bottom:160px" data-a="fade 4 0.5">Sources: MarketsandMarkets (edtech & smart classrooms, 2025) · Global Industry Analysts (AR in education) · IMARC Group (UAE edtech)</div>
+</section>
+
+<!-- S17 DUBAI -->
+<section class="scene" data-start="155" data-dur="12">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#D6F5E6" data-a="pop 0 0.4">🏙️ Starting in Dubai</div>
+  <div class="abs h" style="left:150px;top:220px;font-size:78px" data-a="up 0.2 0.5">Why Dubai first?</div>
+  <svg class="abs" style="left:1240px;top:180px;width:600px;height:760px" viewBox="0 0 600 760" data-a="up 0.4 0.6">
+    <rect x="0" y="700" width="600" height="60" fill="#FFE98A" stroke="#1C1B19" stroke-width="4"/>
+    <path d="M300 40 L310 160 L322 160 L330 330 L345 330 L355 520 L370 520 L380 700 L220 700 L230 520 L245 520 L255 330 L270 330 L278 160 L290 160 Z" fill="#fff" stroke="#1C1B19" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="60" y="420" width="110" height="280" fill="#DCE7FF" stroke="#1C1B19" stroke-width="4"/>
+    <path d="M440 700 L440 360 Q500 300 540 380 L540 700 Z" fill="#EBE4FF" stroke="#1C1B19" stroke-width="4"/>
+    <rect x="175" y="520" width="50" height="180" fill="#FFF6CC" stroke="#1C1B19" stroke-width="4"/>
+    <rect x="390" y="480" width="45" height="220" fill="#D6F5E6" stroke="#1C1B19" stroke-width="4"/>
+    <circle cx="510" cy="120" r="46" fill="#FFE98A" stroke="#1C1B19" stroke-width="4"/>
+  </svg>
+  <div class="abs card" style="left:150px;top:360px;width:500px;padding:24px 30px" data-a="left 5.0 0.4"><div class="stat"><span data-count="0 406563 5.0 1.4 0">0</span></div><div class="lbl">students in Dubai private schools (2026-27)</div></div>
+  <div class="abs card" style="left:690px;top:360px;width:500px;padding:24px 30px" data-a="left 5.6 0.4"><div class="stat">185</div><div class="lbl">nationalities, 17 curricula — a test bed for every language</div></div>
+  <div class="abs card" style="left:150px;top:590px;width:500px;padding:24px 30px" data-a="left 6.2 0.4"><div class="stat">100</div><div class="lbl">new private schools planned by 2033 (Education Strategy E33)</div></div>
+  <div class="abs card" style="left:690px;top:590px;width:500px;padding:24px 30px;background:var(--yellow)" data-a="left 6.8 0.4"><div class="h" style="font-size:40px">Our Dubai plan</div><div class="lbl" style="color:var(--ink)">Arabic + English lessons · UAE curriculum books · school pilots · publisher partners</div></div>
+  <div class="src" style="bottom:160px" data-a="fade 7 0.5">Source: KHDA, Dubai private schools enrolment 2024-25 to 2026-27</div>
+</section>
+
+<!-- S18 ROADMAP -->
+<section class="scene" data-start="167" data-dur="8">
+  <div class="chip" style="position:absolute;left:150px;top:130px;background:#EBE4FF" data-a="pop 0 0.4">🚀 Further expansion</div>
+  <div class="abs h" style="left:150px;top:220px;font-size:78px" data-a="up 0.2 0.5">From Dubai to every book</div>
+  <svg class="arrows"><path d="M180 440 L1760 440" data-a="draw 0.5 1.2" style="stroke-dasharray:none"/></svg>
+  <div class="ph card" style="left:150px;top:490px" data-a="up 0.8 0.4"><div class="n">Phase 1</div><div class="t">Dubai pilot</div><ul><li>Arabic + English</li><li>pilot schools</li></ul></div>
+  <div class="ph card" style="left:570px;top:490px" data-a="up 1.4 0.4"><div class="n">Phase 2</div><div class="t">All of the UAE</div><ul><li>UAE curriculum</li><li>publisher deals</li></ul></div>
+  <div class="ph card" style="left:990px;top:490px" data-a="up 2.0 0.4"><div class="n">Phase 3</div><div class="t">GCC + India</div><ul><li>Saudi, Qatar, Oman…</li><li>Indian languages</li></ul></div>
+  <div class="ph card" style="left:1410px;top:490px;background:var(--yellow)" data-a="up 2.6 0.4"><div class="n">Phase 4</div><div class="t">Global</div><ul><li>any book</li><li>any language</li></ul></div>
+  <div class="abs" style="left:195px;top:425px;width:30px;height:30px;border-radius:50%;background:var(--red);border:3px solid var(--ink)" data-a="pop 0.8 0.3"></div>
+  <div class="abs" style="left:615px;top:425px;width:30px;height:30px;border-radius:50%;background:var(--red);border:3px solid var(--ink)" data-a="pop 1.4 0.3"></div>
+  <div class="abs" style="left:1035px;top:425px;width:30px;height:30px;border-radius:50%;background:var(--red);border:3px solid var(--ink)" data-a="pop 2.0 0.3"></div>
+  <div class="abs" style="left:1455px;top:425px;width:30px;height:30px;border-radius:50%;background:var(--red);border:3px solid var(--ink)" data-a="pop 2.6 0.3"></div>
+</section>
+
+<!-- S19 TEAM / CTA -->
+<section class="scene" data-start="175" data-dur="9">
+  <div class="abs h" style="left:0;right:0;top:150px;text-align:center;font-size:120px" data-a="pop 0.1 0.5">Every printed page</div>
+  <div class="abs h" style="left:0;right:0;top:290px;text-align:center;font-size:120px" data-a="pop 0.5 0.5">can <span class="mark">teach.</span></div>
+  <div class="team card" style="left:220px;top:500px" data-a="up 1.6 0.45"><div class="av" style="background:var(--yellow)">VS</div><div><div class="nm">Vansh Singla</div><div class="li"><b>in</b>linkedin.com/in/provanshh</div></div></div>
+  <div class="team card" style="left:1000px;top:500px" data-a="up 2.0 0.45"><div class="av" style="background:#DCE7FF">AS</div><div><div class="nm">Amulya Singla</div><div class="li"><b>in</b>in.linkedin.com/in/amulyasingla</div></div></div>
+  <div class="abs" style="left:0;right:0;top:800px;text-align:center;font-family:Kalam;font-size:44px" data-a="fade 3.0 0.5">📖 Living Textbook — point your phone at any page.</div>
+  <div class="abs" style="left:0;right:0;top:870px;text-align:center;font-size:21px;color:var(--mute)" data-a="fade 3.4 0.5">Built on the open-source Living Textbook project (Apache-2.0). Powered by Google Gemini.</div>
+</section>
+
+<div id="wipe"><i></i><i></i><i></i></div>
+<div class="sub" id="sub"></div>
+
+<script>
+const FPS = 30, TOTAL = 184;
+const SUBS = [
+  [0.3, 3.4, 'Every student has a textbook.'],
+  [3.4, 7, "But a printed page can't move, talk, or answer your questions."],
+  [7, 10.8, 'What if you could point your phone at it…'],
+  [10.8, 15, '…and the page came alive?'],
+  [15, 18.4, 'Here is the problem.'],
+  [18.4, 22.8, 'Diagrams are frozen. Most students have no tutor at home.'],
+  [22.8, 27, 'AI chatbots can get numbers wrong, and most tools are English-only.'],
+  [27, 31.4, 'So students memorise, without understanding.'],
+  [31.4, 36, 'That costs them confidence, marks and curiosity.'],
+  [36, 41, 'Meet Living Textbook.'],
+  [41, 47, 'Scan any page. AI turns it into a living lesson in seconds.'],
+  [47, 51.8, 'Point your phone at the page.'],
+  [51.8, 57, 'The AI finds the diagram, and the drawing starts to move on the paper.'],
+  [57, 61.4, 'A voice tutor explains it, step by step.'],
+  [61.4, 66, 'Stop it any time, and ask your question out loud.'],
+  [66, 69.6, 'Change a number with a slider…'],
+  [69.6, 73, '…and the page changes with it.'],
+  [73, 77.8, 'Diagrams stand up on your desk, in 3D.'],
+  [77.8, 83, 'Turn them, explore them, and learn by seeing.'],
+  [83, 86.8, 'Physics, maths, science, geography…'],
+  [86.8, 91, 'It works for every subject. Nothing is prepared in advance.'],
+  [91, 95, "Story pages become short films, in the book's own art style."],
+  [95, 99, 'Readers choose what happens next, and talk to the characters.'],
+  [99, 103, 'A full library: 121 school books and over 16,000 diagrams.'],
+  [103, 107, 'Search in English or Hindi, right in the browser. No app to install.'],
+  [107, 112, 'Can you trust it? Every number is checked against the printed page.'],
+  [112, 119, 'In testing, it read 27 of 27 key numbers right, and caught all 234 planted mistakes.'],
+  [119, 124, 'This helps the whole community.'],
+  [124, 128.6, 'Students without tutors. Teachers without labs. Parents helping at home.'],
+  [128.6, 132, 'And learners with colour blindness, dyslexia, low vision or hearing loss.'],
+  [132, 136.8, 'How does it make money?'],
+  [136.8, 144, 'Free for students, licences for schools, partnerships with publishers, and an API for learning apps.'],
+  [144, 148.6, 'The market is big, and growing fast.'],
+  [148.6, 155, 'Edtech is heading to about 350 billion dollars by 2030. AR in education grows about 30% a year.'],
+  [155, 159.8, 'We start in Dubai.'],
+  [159.8, 167, 'Over 400,000 students in private schools, 185 nationalities, and 100 new schools planned by 2033.'],
+  [167, 171, 'Next: Arabic, the UAE curriculum, school pilots, then the GCC and India.'],
+  [171, 175, 'Then any book, in any language, anywhere.'],
+  [175, 179.6, 'Living Textbook. Every printed page can teach.'],
+  [179.6, 184, 'Presented by Vansh Singla and Amulya Singla.'],
+];
+const scenes = [...document.querySelectorAll('.scene')].map((el) => ({ el, s: +el.dataset.start, d: +el.dataset.dur, items: [...el.querySelectorAll('[data-a],[data-x],[data-count],[data-w],[data-sy],[data-seq]')] }));
+const bounds = scenes.slice(1).map((s) => s.s);
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const outCubic = (p) => 1 - Math.pow(1 - p, 3);
+const outBack = (p) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const fmt = (v, dec) => dec > 0 ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+const pathLen = new Map();
+function apply(el, lt) {
+  let op = 1, tx = 0, ty = 0, sc = 1;
+  if (el.dataset.a) {
+    const [type, st, du] = el.dataset.a.split(' '); const p = clamp((lt - +st) / +du); const e = outCubic(p);
+    if (type === 'draw') {
+      let len = pathLen.get(el); if (len == null) { len = el.getTotalLength(); pathLen.set(el, len); }
+      el.style.strokeDasharray = len; el.style.strokeDashoffset = len * (1 - e); el.style.opacity = p > 0 ? 1 : 0; return;
+    }
+    if (type === 'fade') op = e;
+    if (type === 'up') { op = e; ty = (1 - e) * 70; }
+    if (type === 'left') { op = e; tx = (1 - e) * -110; }
+    if (type === 'right') { op = e; tx = (1 - e) * 110; }
+    if (type === 'pop') { op = clamp(p * 2.5); sc = 0.5 + 0.5 * outBack(p); }
+  }
+  if (el.dataset.x) { const [, st, du] = el.dataset.x.split(' '); const p = clamp((lt - +st) / +du); op *= 1 - p; }
+  if (el.dataset.a || el.dataset.x) {
+    el.style.opacity = op;
+    const base = el.dataset.base ?? (el.dataset.base = el.style.transform || '');
+    el.style.transform = `translate(${tx}px, ${ty}px) scale(${sc}) ${base}`;
+  }
+  if (el.dataset.count) {
+    const [a, b, st, du, dec] = el.dataset.count.split(' ').map(Number); const e = outCubic(clamp((lt - st) / du));
+    el.textContent = fmt(a + (b - a) * e, dec);
+  }
+  if (el.dataset.w) { const [a, b, st, du] = el.dataset.w.split(' ').map(Number); el.style.width = (a + (b - a) * outCubic(clamp((lt - st) / du))) + '%'; }
+  if (el.dataset.sy) { const [st, du] = el.dataset.sy.split(' ').map(Number); el.style.transform = `scaleY(${outCubic(clamp((lt - st) / du))})`; }
+  if (el.dataset.seq) {
+    const n = +el.dataset.n, rate = +(el.dataset.rate || 1); let i = Math.floor((lt - +el.dataset.s) * FPS * rate);
+    i = el.dataset.loop ? ((i % n) + n) % n : Math.max(0, Math.min(n - 1, i));
+    const src = `../assets/frames/${el.dataset.seq}/${String(i + 1).padStart(4, '0')}.jpg`;
+    if (el.getAttribute('src') !== src) el.setAttribute('src', src);
+  }
+}
+const sub = document.getElementById('sub'), wipe = document.getElementById('wipe'), bar = document.getElementById('bar'), brand = document.getElementById('brand');
+window.seek = async function (t) {
+  for (const sc of scenes) {
+    const on = t >= sc.s && t < sc.s + sc.d;
+    sc.el.style.display = on ? 'block' : 'none';
+    if (on) for (const el of sc.items) apply(el, t - sc.s);
+  }
+  const s = SUBS.find(([a, b]) => t >= a && t < b);
+  sub.style.display = s ? 'block' : 'none';
+  if (s) { sub.textContent = s[2]; const p = clamp((t - s[0]) / 0.18); sub.style.opacity = p; sub.style.transform = `translateX(-50%) translateY(${(1 - p) * 14}px)`; }
+  // scene wipe: a quick skewed sweep centred on each boundary
+  const b = bounds.find((x) => Math.abs(t - x) < 0.28);
+  if (b != null) { const p = (t - b + 0.28) / 0.56; wipe.style.transform = `translateX(${-2700 + p * 5000}px) skewX(-14deg)`; } else wipe.style.transform = 'translateX(-3000px) skewX(-14deg)';
+  bar.style.width = (t / TOTAL * 100) + '%';
+  brand.style.opacity = t < 7 || t >= 175 ? 0 : 1;
+  const imgs = [...document.querySelectorAll('.scene img')].filter((i) => i.offsetParent !== null);
+  await Promise.all(imgs.map((i) => (i.complete && i.naturalWidth ? null : i.decode().catch(() => {}))));
+};
+window.TOTAL = TOTAL; window.SUBS = SUBS;
+seek(0);
+</script>
+</body>
+</html>

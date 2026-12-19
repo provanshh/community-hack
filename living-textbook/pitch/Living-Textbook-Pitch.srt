@@ -1,0 +1,159 @@
+1
+00:00:00,300 --> 00:00:03,400
+Every student has a textbook.
+
+2
+00:00:03,400 --> 00:00:07,000
+But a printed page can't move, talk, or answer your questions.
+
+3
+00:00:07,000 --> 00:00:10,800
+What if you could point your phone at it…
+
+4
+00:00:10,800 --> 00:00:15,000
+…and the page came alive?
+
+5
+00:00:15,000 --> 00:00:18,400
+Here is the problem.
+
+6
+00:00:18,400 --> 00:00:22,800
+Diagrams are frozen. Most students have no tutor at home.
+
+7
+00:00:22,800 --> 00:00:27,000
+AI chatbots can get numbers wrong, and most tools are English-only.
+
+8
+00:00:27,000 --> 00:00:31,400
+So students memorise, without understanding.
+
+9
+00:00:31,400 --> 00:00:36,000
+That costs them confidence, marks and curiosity.
+
+10
+00:00:36,000 --> 00:00:41,000
+Meet Living Textbook.
+
+11
+00:00:41,000 --> 00:00:47,000
+Scan any page. AI turns it into a living lesson in seconds.
+
+12
+00:00:47,000 --> 00:00:51,800
+Point your phone at the page.
+
+13
+00:00:51,800 --> 00:00:57,000
+The AI finds the diagram, and the drawing starts to move on the paper.
+
+14
+00:00:57,000 --> 00:01:01,400
+A voice tutor explains it, step by step.
+
+15
+00:01:01,400 --> 00:01:06,000
+Stop it any time, and ask your question out loud.
+
+16
+00:01:06,000 --> 00:01:09,600
+Change a number with a slider…
+
+17
+00:01:09,600 --> 00:01:13,000
+…and the page changes with it.
+
+18
+00:01:13,000 --> 00:01:17,800
+Diagrams stand up on your desk, in 3D.
+
+19
+00:01:17,800 --> 00:01:23,000
+Turn them, explore them, and learn by seeing.
+
+20
+00:01:23,000 --> 00:01:26,800
+Physics, maths, science, geography…
+
+21
+00:01:26,800 --> 00:01:31,000
+It works for every subject. Nothing is prepared in advance.
+
+22
+00:01:31,000 --> 00:01:35,000
+Story pages become short films, in the book's own art style.
+
+23
+00:01:35,000 --> 00:01:39,000
+Readers choose what happens next, and talk to the characters.
+
+24
+00:01:39,000 --> 00:01:43,000
+A full library: 121 school books and over 16,000 diagrams.
+
+25
+00:01:43,000 --> 00:01:47,000
+Search in English or Hindi, right in the browser. No app to install.
+
+26
+00:01:47,000 --> 00:01:52,000
+Can you trust it? Every number is checked against the printed page.
+
+27
+00:01:52,000 --> 00:01:59,000
+In testing, it read 27 of 27 key numbers right, and caught all 234 planted mistakes.
+
+28
+00:01:59,000 --> 00:02:04,000
+This helps the whole community.
+
+29
+00:02:04,000 --> 00:02:08,600
+Students without tutors. Teachers without labs. Parents helping at home.
+
+30
+00:02:08,600 --> 00:02:12,000
+And learners with colour blindness, dyslexia, low vision or hearing loss.
+
+31
+00:02:12,000 --> 00:02:16,800
+How does it make money?
+
+32
+00:02:16,800 --> 00:02:24,000
+Free for students, licences for schools, partnerships with publishers, and an API for learning apps.
+
+33
+00:02:24,000 --> 00:02:28,600
+The market is big, and growing fast.
+
+34
+00:02:28,600 --> 00:02:35,000
+Edtech is heading to about 350 billion dollars by 2030. AR in education grows about 30% a year.
+
+35
+00:02:35,000 --> 00:02:39,800
+We start in Dubai.
+
+36
+00:02:39,800 --> 00:02:47,000
+Over 400,000 students in private schools, 185 nationalities, and 100 new schools planned by 2033.
+
+37
+00:02:47,000 --> 00:02:51,000
+Next: Arabic, the UAE curriculum, school pilots, then the GCC and India.
+
+38
+00:02:51,000 --> 00:02:55,000
+Then any book, in any language, anywhere.
+
+39
+00:02:55,000 --> 00:02:59,600
+Living Textbook. Every printed page can teach.
+
+40
+00:02:59,600 --> 00:03:04,000
+Presented by Vansh Singla and Amulya Singla.

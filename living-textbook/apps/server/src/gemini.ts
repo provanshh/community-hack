@@ -4,7 +4,7 @@ import { GoogleGenAI, Modality, type Part } from '@google/genai';
 import { OAuth2Client } from 'google-auth-library';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { config, type ModelKey, type Thinking } from './config.js';
+import { config, gcloudCmd, type ModelKey, type Thinking } from './config.js';
 import { pcmToWav } from './wav.js';
 import { recordSpend } from './spend.js';
 
@@ -20,7 +20,7 @@ export async function gcloudAuthClient() {
   // means a token is never used past its hour
   const refresh = async () => {
     if (!gcloudToken || Date.now() - gcloudToken.at > 4 * 60 * 1000) {
-      const { stdout } = await execFileP('gcloud', ['auth', 'print-access-token']);
+      const { stdout } = await execFileP(gcloudCmd[0], ['auth', 'print-access-token'], gcloudCmd[1]);
       gcloudToken = { token: stdout.trim(), at: Date.now() };
     }
     client.setCredentials({ access_token: gcloudToken.token });
@@ -33,6 +33,11 @@ export async function gcloudAuthClient() {
 export function clients(): Promise<{ ai: GoogleGenAI; liveAi: GoogleGenAI; keyAi: GoogleGenAI | null }> {
   // the promise is kept, not the result, so calls that arrive together share one set of clients
   cached ??= (async () => {
+    // no Google Cloud project, only an AI Studio key: every call goes through the Gemini Developer API
+    if (!config.project && config.apiKey) {
+      const keyAi = new GoogleGenAI({ apiKey: config.apiKey });
+      return { ai: keyAi, liveAi: keyAi, keyAi };
+    }
     const googleAuthOptions = config.useGcloudToken ? ({ authClient: await gcloudAuthClient() } as any) : undefined;
     return {
       ai: new GoogleGenAI({ vertexai: true, project: config.project, location: config.location, googleAuthOptions }),

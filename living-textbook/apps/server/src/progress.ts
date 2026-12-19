@@ -4,6 +4,7 @@
 import { store, type LessonDoc, type UserDoc } from './store.js';
 import { track, query, bqReady } from './bq.js';
 import { generateJson } from './gemini.js';
+import { config } from './config.js';
 import type { User } from './auth.js';
 
 export type ProgressEvent = {
@@ -87,7 +88,7 @@ export async function insights(user: User, force = false): Promise<Insights> {
   const accuracyBySubject = new Map<string, number>();
   if (await bqReady()) {
     try {
-      const table = `\`${process.env.GCP_PROJECT || 'cheerio-app'}.${process.env.BQ_DATASET || 'living_textbook'}.events\``;
+      const table = `\`${config.project}.${process.env.BQ_DATASET || 'living_textbook'}.events\``;
       const [days, wrong, subj] = await Promise.all([
         query<{ day: any; minutes: number; opens: number; answers: number; right_answers: number }>(`SELECT DATE(ts, 'Asia/Kolkata') AS day, SUM(IF(event = 'time', duration_ms, 0)) / 60000 AS minutes, COUNTIF(event = 'lesson_open') AS opens, COUNTIF(event = 'quiz_answer') AS answers, COUNTIF(event = 'quiz_answer' AND value = 1) AS right_answers FROM ${table} WHERE uid = @uid AND ts > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 60 DAY) GROUP BY day ORDER BY day`, { uid: user.uid }),
         query<{ title: string; experience_id: string | null; detail: string }>(`SELECT title, experience_id, detail FROM ${table} WHERE uid = @uid AND event = 'quiz_answer' AND value = 0 ORDER BY ts DESC LIMIT 6`, { uid: user.uid }),

@@ -32,3 +32,8 @@ booth/print/
 booth/.preview-server.log
 booth/video/raw/
 booth/video/made/
+
+# Pitch video: rebuilt by pitch/src (frames and previews are large)
+pitch/assets/frames/
+pitch/out/
+pitch/assets/site/models-rec.webm

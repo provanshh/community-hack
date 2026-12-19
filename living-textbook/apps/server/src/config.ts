@@ -21,7 +21,8 @@ function model(env: string, id: string, fallback: string, thinking?: Thinking): 
 }
 
 export const config = {
-  project: process.env.GCP_PROJECT || 'cheerio-app',
+  // your own Google Cloud project with Vertex AI turned on (GOOGLE_CLOUD_PROJECT is the name Google's tools use)
+  project: process.env.GCP_PROJECT || process.env.GOOGLE_CLOUD_PROJECT || '',
   location: process.env.GEMINI_LOCATION || 'global',
   liveLocation: process.env.LIVE_LOCATION || 'us-central1', // gemini-3.8-live is served only from us-central1 for this project (measured 2026-10-10)
   port: Number(process.env.PORT || 8080),
@@ -116,3 +117,8 @@ export const config = {
   },
 };
 export type ModelKey = keyof typeof config.models;
+
+/** gcloud is gcloud.cmd on Windows, which only starts through a shell */
+export const gcloudCmd: [string, { shell?: boolean }] = process.platform === 'win32' ? ['gcloud.cmd', { shell: true }] : ['gcloud', {}];
+/** the bucket for images, audio and video when STORE=cloud */
+export const defaultBucket = () => process.env.GCS_BUCKET || `${config.project}-living-book`;

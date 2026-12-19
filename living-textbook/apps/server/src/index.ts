@@ -529,7 +529,8 @@ if (fs.existsSync(webDist)) {
 }
 
 warmTracking().then(() => console.log('[tracking] worker pool warm')).catch((e) => console.warn('[tracking] pool failed', e));
-const server = serve({ fetch: app.fetch, port: config.port }, (info) => console.log(`[server] listening on http://localhost:${info.port} (project ${config.project}, ${config.location})`));
+const server = serve({ fetch: app.fetch, port: config.port }, (info) => console.log(`[server] listening on http://localhost:${info.port} (project ${config.project || 'NOT SET'}, ${config.location})`));
+if (!config.project) console.warn('[server] GCP_PROJECT is not set: pages open, but making a lesson or a film needs a Google Cloud project with Vertex AI (see apps/server/.env.example)');
 // on Cloud Run: one request to this service's own address, so the processor stays on while the index loads (see
 // /api/warm). The request may reach another server of the service; that one is then warm too, or was already.
 if (process.env.K_REVISION && process.env.PUBLIC_ORIGIN) {

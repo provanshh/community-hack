@@ -9,6 +9,7 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { assertBudget, spentUsd } from '../../spend.js';
+import { gcloudCmd } from '../../config.js';
 import { log } from './status.js';
 
 const execFileP = promisify(execFile);
@@ -54,7 +55,7 @@ function waitForSignIn(first: string): Promise<void> {
     for (let i = 0; ; i++) {
       await sleep(60_000);
       try {
-        await execFileP('gcloud', ['auth', 'print-access-token'], { timeout: 60_000 });
+        await execFileP(gcloudCmd[0], ['auth', 'print-access-token'], { timeout: 60_000, ...gcloudCmd[1] });
         // the shared client in gemini.ts picks the new token up within four minutes; calls that still see the old
         // one simply come back here
         log('sign-in works again: going on');

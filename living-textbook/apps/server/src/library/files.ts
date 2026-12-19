@@ -19,7 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Storage } from '@google-cloud/storage';
-import { config } from '../config.js';
+import { config, defaultBucket } from '../config.js';
 import { gcloudAuthClient } from '../gemini.js';
 
 export interface LibFiles {
@@ -106,7 +106,7 @@ const defaultDir = () => path.resolve(process.cwd(), '../../data/library');
 export const libFiles: LibFiles = process.env.LIBRARY_DIR
   ? new DiskLib(path.resolve(process.env.LIBRARY_DIR))
   : process.env.STORE === 'cloud'
-    ? new BucketLib(process.env.GCS_BUCKET || 'cheerio-app-living-book', process.env.LIBRARY_PREFIX || 'library')
+    ? new BucketLib(defaultBucket(), process.env.LIBRARY_PREFIX || 'library')
     : new DiskLib(defaultDir());
 
 /** The address the browser uses for a library file. */
